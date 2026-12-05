@@ -2,9 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react"
 import { useRouter } from "next/navigation"
-import {
-  createBrowserSupabaseClient,
-} from "@/lib/supabase/browser"
+import { createBrowserSupabaseClient } from "@/lib/supabase/browser"
 import {
   ensureProfile,
   getProfile,
@@ -64,9 +62,7 @@ export default function DashboardPage() {
     }
   }, [supabase])
 
-  const activeCount = opportunities.filter(
-    (o) => o.status === "Active",
-  ).length
+  const activeCount = opportunities.filter((o) => o.status === "Active").length
   const completedCount = opportunities.filter(
     (o) => o.status === "Completed" || o.status === "Claimed",
   ).length
@@ -101,7 +97,6 @@ export default function DashboardPage() {
       await importDataToDb(supabase, importJson)
       setImportOpen(false)
       setImportJson("")
-      // Refresh data
       const [opts, lg] = await Promise.all([
         listOpportunities(supabase),
         listActivityLogs(supabase),
@@ -128,52 +123,32 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="py-10 text-center">
-        <p className="text-muted-foreground">Loading…</p>
+        <div className="flex items-center justify-center gap-2">
+          <div className="w-6 h-6 rounded-full border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+          <span className="text-sm text-muted-foreground">Loading…</span>
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold">Dashboard</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
         <p className="text-muted-foreground">
-          Track your zero-cost crypto side hustles in Supabase. Data is scoped
-          to your signed-in account.
+          Track your zero-cost crypto side hustles in Supabase. Data is scoped to your signed-in account.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <DashboardCard
-          title="Active Opportunities"
-          value={activeCount.toString()}
-          subtitle="Marked as Active"
-        />
-        <DashboardCard
-          title="Estimated Hours/Week"
-          value="~5-10"
-          subtitle="Self-reported estimate"
-        />
-        <DashboardCard
-          title="Completed / Claimed"
-          value={completedCount.toString()}
-          subtitle="Finished opportunities"
-          variant="success"
-        />
-        <DashboardCard
-          title="Risk Flags"
-          value={riskFlags.toString()}
-          subtitle="Deposit or unknown contract warnings"
-          variant={riskFlags > 0 ? "warning" : "default"}
-        />
-        <DashboardCard
-          title="Activity Log Entries"
-          value={logs.length.toString()}
-          subtitle={`${totalTimeSpent} mins logged`}
-        />
+        <DashboardCard title="Active Opportunities" value={activeCount.toString()} subtitle="Marked as Active" />
+        <DashboardCard title="Estimated Hours/Week" value="~5-10" subtitle="Self-reported estimate" />
+        <DashboardCard title="Completed / Claimed" value={completedCount.toString()} subtitle="Finished opportunities" variant="success" />
+        <DashboardCard title="Risk Flags" value={riskFlags.toString()} subtitle="Deposit or unknown contract warnings" variant={riskFlags > 0 ? "warning" : "default"} />
+        <DashboardCard title="Activity Log Entries" value={logs.length.toString()} subtitle={`${totalTimeSpent} mins logged`} />
       </div>
 
-      <Card className="border-amber-100 bg-amber-50/40">
+      <Card className="border-amber-100 bg-amber-50/40 p-4">
         <div className="flex items-start gap-3">
           <span className="text-amber-600">&#9888;</span>
           <p className="text-sm text-amber-800/90">{DISCLAIMER}</p>
@@ -185,10 +160,7 @@ export default function DashboardPage() {
           <h2 className="text-lg font-bold mb-4">Recent Activity</h2>
           <div className="space-y-3">
             {logs.slice(0, 5).map((log) => (
-              <div
-                key={log.id}
-                className="flex items-start gap-2 p-2 rounded border border-input bg-background text-sm"
-              >
+              <div key={log.id} className="flex items-start gap-2 p-2 rounded border border-input bg-background text-sm">
                 <span className="text-muted-foreground">{log.date.slice(0, 10)}</span>{" "}
                 <span className="font-medium">{log.project}</span>{" — "}
                 <span>{log.actionTaken}</span>
@@ -203,15 +175,9 @@ export default function DashboardPage() {
         <section className="col-span-1 lg:col-span-1">
           <h2 className="text-lg font-bold mb-4">Quick Actions</h2>
           <div className="space-y-2">
-            <Button onClick={() => router.push("/tracker")}>
-              Add Opportunity
-            </Button>
-            <Button variant="outline" onClick={() => router.push("/log")}>
-              Log Activity
-            </Button>
-            <Button variant="outline" onClick={() => router.push("/safety")}>
-              Review Safety Checklist
-            </Button>
+            <Button onClick={() => router.push("/tracker")} className="w-full">Add Opportunity</Button>
+            <Button variant="outline" onClick={() => router.push("/log")} className="w-full">Log Activity</Button>
+            <Button variant="outline" onClick={() => router.push("/safety")} className="w-full">Review Safety Checklist</Button>
           </div>
         </section>
       </div>
@@ -219,21 +185,12 @@ export default function DashboardPage() {
       <Card className="p-4">
         <h2 className="text-lg font-bold mb-3">Import / Export</h2>
         <p className="text-sm text-muted-foreground mb-3">
-          Export all your data to a JSON file, or import a previously exported
-          file to restore it.
+          Export all your data to a JSON file, or import a previously exported file to restore it.
         </p>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button onClick={handleExport}>Export to JSON</Button>
-          <Button variant="outline" onClick={() => setImportOpen(true)}>
-            Import from JSON
-          </Button>
-          <Button
-            variant="destructive"
-            size="sm"
-            onClick={() => setClearOpen(true)}
-          >
-            Clear all data
-          </Button>
+          <Button variant="outline" onClick={() => setImportOpen(true)}>Import from JSON</Button>
+          <Button variant="destructive" size="sm" onClick={() => setClearOpen(true)}>Clear all data</Button>
         </div>
         {importError && (
           <div className="mt-3 p-3 rounded border border-destructive bg-destructive/10 text-destructive text-sm">
@@ -241,53 +198,26 @@ export default function DashboardPage() {
           </div>
         )}
 
-        <div
-          className={
-            importOpen
-              ? "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-              : "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 hidden"
-          }
-        >
+        <div className={importOpen ? "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4" : "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 hidden"}>
           <Card className="w-full max-w-md p-6">
             <h3 className="text-lg font-bold mb-4">Import data</h3>
-            <Input
-              label="Paste JSON export"
-              value={importJson}
-              onValueChange={(v) => setImportJson(v)}
-              className="mb-4"
-            />
+            <Input label="Paste JSON export" value={importJson} onValueChange={(v) => setImportJson(v)} className="mb-4" />
             <div className="flex justify-end gap-2 pt-4">
-              <Button
-                variant="outline"
-                onClick={() => setImportOpen(false)}
-              >
-                Cancel
-              </Button>
+              <Button variant="outline" onClick={() => setImportOpen(false)}>Cancel</Button>
               <Button onClick={handleImport}>Import</Button>
             </div>
           </Card>
         </div>
 
-        <div
-          className={
-            clearOpen
-              ? "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-              : "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 hidden"
-          }
-        >
+        <div className={clearOpen ? "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4" : "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 hidden"}>
           <Card className="w-full max-w-sm p-6">
             <h3 className="text-lg font-bold mb-2">Clear all data?</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              This cannot be undone. All your opportunities, logs, coins, and
-              safety data will be permanently deleted from Supabase.
+              This cannot be undone. All your opportunities, logs, coins, and safety data will be permanently deleted from Supabase.
             </p>
             <div className="flex justify-end gap-2 pt-4">
-              <Button variant="outline" onClick={() => setClearOpen(false)}>
-                Cancel
-              </Button>
-              <Button variant="destructive" onClick={handleClear}>
-                Clear all data
-              </Button>
+              <Button variant="outline" onClick={() => setClearOpen(false)}>Cancel</Button>
+              <Button variant="destructive" onClick={handleClear}>Clear all data</Button>
             </div>
           </Card>
         </div>

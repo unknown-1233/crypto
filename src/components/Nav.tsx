@@ -66,7 +66,8 @@ export default function Nav() {
   return (
     <nav className="sticky top-0 z-20 border-b border-input bg-background/95 backdrop-blur-backdrop">
       <div className="flex items-center justify-between px-6 py-3">
-        <Link href="/" className="font-bold text-lg tracking-tight">
+        <Link href="/" className="flex items-center gap-2 font-bold text-lg tracking-tight">
+          <span className="text-lg">🪂</span>
           Zero-Cost Crypto Tracker
         </Link>
         <div className="flex items-center gap-2 sm:gap-3">
@@ -89,7 +90,7 @@ export default function Nav() {
           ) : (
             <Link
               href="/login"
-              className="px-3 py-2 text-sm rounded-medium font-medium bg-primary text-primary-foreground"
+              className="px-4 py-2 text-sm rounded-medium font-medium bg-primary text-primary-foreground"
             >
               Sign in
             </Link>

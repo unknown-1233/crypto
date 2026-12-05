@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useCallback, useEffect, useMemo } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { createBrowserSupabaseClient } from "@/lib/supabase/browser"
 import {
   listSafetyAcknowledgements,
@@ -64,14 +64,15 @@ export default function SafetyPage() {
     }
   }, [supabase])
 
-  const toggle = useCallback(
-    (itemKey: string) => {
-      const next = new Set(acknowledgedKeys)
-      if (next.has(itemKey)) next.delete(itemKey)
-      else next.add(itemKey)
-      setAcknowledgedKeys(next)
-      acknowledgeSafetyItem(supabase, itemKey, next.has(itemKey))
-    },
+  const toggle = useMemo(
+    () =>
+      (itemKey: string) => {
+        const next = new Set(acknowledgedKeys)
+        if (next.has(itemKey)) next.delete(itemKey)
+        else next.add(itemKey)
+        setAcknowledgedKeys(next)
+        acknowledgeSafetyItem(supabase, itemKey, next.has(itemKey))
+      },
     [supabase, acknowledgedKeys],
   )
 
@@ -85,16 +86,16 @@ export default function SafetyPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Safety Checklist</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Safety Checklist</h1>
         <p className="text-muted-foreground">
           Read and acknowledge each rule. This tracker never asks for keys or
           seed phrases — you should not either.
         </p>
       </div>
 
-      <Card className="p-4">
-        <div className="flex items-center gap-3 mb-4">
-          <span className="text-sm font-medium">{acknowledgedCount}</span>
+      <Card className="p-6">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="text-sm font-semibold">{acknowledgedCount}</div>
           <span className="text-xs text-muted-foreground">of {DEFAULT_RULES.length} rules acknowledged</span>
         </div>
         <div className="w-full bg-gray-200 rounded-full h-2">
@@ -118,15 +119,15 @@ export default function SafetyPage() {
         </div>
 
         {allAcknowledged && (
-          <div className="mt-4 p-3 rounded border border-emerald-200 bg-emerald-50/50 text-emerald-800 text-sm">
+          <div className="mt-4 p-3 rounded border border-emerald-200 bg-emerald-50/50 text-emerald-800 text-sm font-medium">
             All safety rules acknowledged. Stay safe.
           </div>
         )}
       </Card>
 
-      <Card className="border-amber-100 bg-amber-50/40 p-4">
-        <h3 className="text-sm font-bold text-amber-800 mb-2">Why this matters</h3>
-        <ul className="list-disc list-inside text-sm text-amber-800/90 space-y-1">
+      <Card className="border-amber-100 bg-amber-50/40 p-6">
+        <h3 className="text-xs font-bold text-amber-800 uppercase tracking-wider mb-3">Why this matters</h3>
+        <ul className="list-disc list-inside text-sm text-amber-800/90 space-y-2">
           <li>This is a planning and tracking tool only.</li>
           <li>It does not connect to wallets, sign transactions, or store private keys.</li>
           <li>Airdrops are uncertain &mdash; never share seed phrases or private keys.</li>
